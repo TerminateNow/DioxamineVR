@@ -143,6 +143,8 @@ dependencies {
     implementation(libs.qrose)
 
     testImplementation(libs.junit)
+    // Real org.json for JVM unit tests (the Android framework copy is a stub that throws)
+    testImplementation(libs.org.json)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
 
