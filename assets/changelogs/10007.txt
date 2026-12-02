@@ -1,0 +1,13 @@
+First DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets.
+
+- TV & D-pad: left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
+- Scrcpy: TV redesign with header start button, fullscreen playback and a remote-friendly player overlay (device volume, stream stats)
+- Scrcpy: presets (Default, Quest 3), auto-start mirroring on connect, audio buffer setting, angle and crop options
+- Quest helper app: keeps Wireless debugging on at boot and re-enables it when Wi-Fi or the screen comes back
+- Quest helper: one-tap install, permission grant and launch from DioxamineVR, with install status and update detection
+- Meta Quest settings: proximity sensor and Guardian toggles, re-applied automatically after every connect
+- ADB: favorite IP with auto-connect on launch, auto-reconnect to known Wireless debugging devices on their new port, single active connection
+- Option to enable Wireless debugging on boot
+- Settings > Appearance > Hide/Show Sections
+- Opens Discover Devices on launch when no device is connected
+- In-app update check now follows DioxamineVR releases

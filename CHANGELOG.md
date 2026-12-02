@@ -2,6 +2,34 @@
 
 All notable changes to Dioxamine are documented in this file.
 
+## [0.0.7] (Version Code: 10007) — DioxamineVR
+
+First DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets (`QuestHelper`, v0.5.0).
+
+### TV & D-pad
+- Left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
+- Settings > Appearance > Hide/Show Sections
+
+### Scrcpy
+- TV redesign: header start button, fullscreen playback, remote-friendly player overlay with device volume and stream stats
+- Presets (Default, Quest 3), auto-start mirroring on connect, audio buffer setting
+- Angle and crop options
+
+### Meta Quest
+- Quest helper app keeps Wireless debugging on at boot and re-enables it when Wi-Fi or the screen comes back
+- One-tap helper install, permission grant and launch from DioxamineVR, with install status and update detection
+- Proximity sensor and Guardian toggles, re-applied automatically after every connect
+
+### ADB & Connectivity
+- Favorite IP with auto-connect on launch; auto-reconnect to known Wireless debugging devices on their new port; single active connection
+- Option to enable Wireless debugging on boot
+- Opens Discover Devices on launch when no device is connected
+
+### Updates
+- In-app update check now follows DioxamineVR releases (`TerminateNow/DioxamineVR`) and never offers the helper APK as an app update
+
+---
+
 ## [0.0.6] (Version Code: 10006)
 
 ### Scrcpy & Screen Mirroring
