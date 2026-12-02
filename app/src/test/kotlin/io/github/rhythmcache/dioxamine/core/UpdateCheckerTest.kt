@@ -14,13 +14,13 @@ class UpdateCheckerTest {
 
     @Test
     fun `pickAppApkUrl skips the headset helper APK even when it is listed first`() {
-        val url = pickAppApkUrl(assets("QuestHelper-v0.5.0.apk", "DioxamineVR-TV-v0.0.7.apk"))
-        assertEquals("https://dl/DioxamineVR-TV-v0.0.7.apk", url)
+        val url = pickAppApkUrl(assets("QuestHelper-v0.1.0.apk", "DioxamineVR-TV-v0.1.0.apk"))
+        assertEquals("https://dl/DioxamineVR-TV-v0.1.0.apk", url)
     }
 
     @Test
     fun `pickAppApkUrl ignores non-APK assets and returns null when only the helper is present`() {
-        assertNull(pickAppApkUrl(assets("notes.txt", "QuestHelper-v0.5.0.apk", "wireless-helper.apk")))
+        assertNull(pickAppApkUrl(assets("notes.txt", "QuestHelper-v0.1.0.apk", "wireless-helper.apk")))
         assertNull(pickAppApkUrl(null))
         assertEquals("https://dl/app.apk", pickAppApkUrl(assets("notes.txt", "app.apk")))
     }

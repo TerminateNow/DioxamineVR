@@ -2,9 +2,9 @@
 
 All notable changes to Dioxamine are documented in this file.
 
-## [0.0.7] (Version Code: 10007) — DioxamineVR
+## [0.1.0] (Version Code: 10100) — DioxamineVR
 
-First DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets (`QuestHelper`, v0.5.0).
+First official DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets (`QuestHelper`, v0.1.0).
 
 ### TV & D-pad
 - Left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout

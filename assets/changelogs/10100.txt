@@ -1,4 +1,4 @@
-First DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets.
+First official DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets.
 
 - TV & D-pad: left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
 - Scrcpy: TV redesign with header start button, fullscreen playback and a remote-friendly player overlay (device volume, stream stats)
