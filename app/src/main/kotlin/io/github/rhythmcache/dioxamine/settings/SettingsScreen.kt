@@ -1179,28 +1179,33 @@ fun SettingsScreen(vm: AdbViewModel) {
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = "DI",
+                                text = "VIEWPORT",
                                 style = MaterialTheme.typography.headlineMedium.copy(letterSpacing = 3.sp),
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(Modifier.width(4.dp))
                             Text(
-                                text = "\u232C",
-                                fontSize = 25.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = "XAMINE",
+                                text = "VR",
                                 style = MaterialTheme.typography.headlineMedium.copy(letterSpacing = 3.sp),
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Light,
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
 
                         Spacer(Modifier.height(8.dp))
+
+                        // Credit to the original app this is built on (Apache-2.0, see NOTICE).
+                        Text(
+                            text = stringResource(R.string.settings_about_based_on),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                textDecoration = TextDecoration.Underline
+                            ),
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable { openUrl(BuildConfig.ORIGINAL_PROJECT_URL) }
+                        )
+
+                        Spacer(Modifier.height(4.dp))
 
                         Text(
                             text = "© ${BuildConfig.COPYRIGHT_YEAR} ${BuildConfig.AUTHOR}",

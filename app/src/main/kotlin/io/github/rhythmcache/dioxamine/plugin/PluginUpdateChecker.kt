@@ -39,7 +39,7 @@ object PluginUpdateChecker {
             val conn = (url.openConnection() as HttpURLConnection).apply {
                 connectTimeout = CONNECT_TIMEOUT_MS
                 readTimeout = READ_TIMEOUT_MS
-                setRequestProperty("User-Agent", "Dioxamine-Android-App")
+                setRequestProperty("User-Agent", "ViewportVR-Android-App")
                 setRequestProperty("Accept", "*/*")
                 instanceFollowRedirects = false
             }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dioxamine</string>
+    <string name="app_name">ViewportVR</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_adb">ADB</string>
@@ -428,7 +428,7 @@
 
     <!-- Local ADB Detection -->
     <string name="local_adb_detected_title">Обнаружен локальный ADB</string>
-    <string name="local_adb_detected_msg">Dioxamine обнаружил активный локальный беспроводной ADB на порту %1$d. Хотите подключиться к этому устройству?</string>
+    <string name="local_adb_detected_msg">ViewportVR обнаружил активный локальный беспроводной ADB на порту %1$d. Хотите подключиться к этому устройству?</string>
 
     <!-- File Manager Additions -->
     <string name="file_manager_push_file">Загрузить файл (Push)</string>
@@ -968,9 +968,9 @@
     <string name="settings_keep_alive_title">Фоновый режим (Keep Alive)</string>
     <string name="settings_keep_alive_desc">Удерживать службу активной в фоновом режиме для сохранения подключений при свертывании приложения</string>
     <string name="notification_channel_keep_alive_name">Фоновая служба Keep Alive</string>
-    <string name="notification_channel_keep_alive_desc">Уведомление, отображаемое во время работы Dioxamine в фоновом режиме</string>
-    <string name="notification_keep_alive_title">Dioxamine работает в фоне</string>
-    <string name="notification_keep_alive_text">Приложение Dioxamine активно в фоновом режиме</string>
+    <string name="notification_channel_keep_alive_desc">Уведомление, отображаемое во время работы ViewportVR в фоновом режиме</string>
+    <string name="notification_keep_alive_title">ViewportVR работает в фоне</string>
+    <string name="notification_keep_alive_text">Приложение ViewportVR активно в фоновом режиме</string>
     <string name="notification_keep_alive_no_devices">Устройства не подключены &#8226; Активно в фоне</string>
     <plurals name="notification_adb_devices">
         <item quantity="one">Подключено %1$d ADB-устройство</item>

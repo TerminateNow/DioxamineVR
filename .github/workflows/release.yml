@@ -98,16 +98,16 @@ jobs:
           OUT="$RUNNER_TEMP/release-apks"
           mkdir -p "$OUT"
 
-          # TV / VR build of the main app. The in-app updater downloads the first
-          # APK without "helper" in its name, so keep "helper" out of this name.
+          # ViewportVR (TV / VR app). The in-app updater downloads the first APK without
+          # "beacon" or "helper" in its name, so keep those words out of this name.
           APP_SRC=$(find "app/build/outputs/apk/release" -name "*.apk" | head -n1)
           test -s "$APP_SRC"
-          cp "$APP_SRC" "$OUT/DioxamineVR-TV-v${VERSION}.apk"
+          cp "$APP_SRC" "$OUT/ViewportVR-TV-v${VERSION}.apk"
 
-          # Quest headset helper app (:wireless-helper). Also bundled inside the TV APK.
+          # ViewportVR Beacon, the headset app (:wireless-helper). Also bundled inside ViewportVR.
           HELPER_SRC=$(find "wireless-helper/build/outputs/apk/release" -name "*.apk" | head -n1)
           test -s "$HELPER_SRC"
-          cp "$HELPER_SRC" "$OUT/QuestHelper-v${HELPER_VERSION}.apk"
+          cp "$HELPER_SRC" "$OUT/ViewportVR-Beacon-v${HELPER_VERSION}.apk"
 
           ls -l "$OUT"
           echo "apk_dir=$OUT" >> "$GITHUB_OUTPUT"
@@ -151,8 +151,8 @@ jobs:
         run: |
           set -euo pipefail
           ls -l release-apk
-          ls release-apk/DioxamineVR-TV-v*.apk > /dev/null
-          ls release-apk/QuestHelper-v*.apk > /dev/null
+          ls release-apk/ViewportVR-TV-v*.apk > /dev/null
+          ls release-apk/ViewportVR-Beacon-v*.apk > /dev/null
 
       - name: Create and push tag
         env:
@@ -195,7 +195,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
-          name: DioxamineVR v${{ needs.extract-version.outputs.version_name }}
+          name: ViewportVR v${{ needs.extract-version.outputs.version_name }}
           body: ${{ steps.changelog.outputs.body }}
           files: |
             release-apk/*.apk

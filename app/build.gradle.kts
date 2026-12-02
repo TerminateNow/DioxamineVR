@@ -47,12 +47,14 @@ android {
 
         val currentYear = Calendar.getInstance().get(Calendar.YEAR).toString()
 
-        buildConfigField("String", "APP_NAME", "\"Dioxamine\"")
+        buildConfigField("String", "APP_NAME", "\"ViewportVR\"")
         buildConfigField("String", "AUTHOR", "\"rhythmcache\"")
         buildConfigField("String", "COPYRIGHT_YEAR", "\"$currentYear\"")
         buildConfigField("String", "GITHUB_URL", "\"https://github.com/rhythmcache/\"")
         buildConfigField("String", "TELEGRAM_URL", "\"https://t.me/tr1ple_fault\"")
-        buildConfigField("String", "SOURCE_CODE_URL", "\"https://github.com/rhythmcache/Dioxamine\"")
+        buildConfigField("String", "SOURCE_CODE_URL", "\"https://github.com/TerminateNow/DioxamineVR\"")
+        // ViewportVR is based on Dioxamine by rhythmcache; credited in Settings > About.
+        buildConfigField("String", "ORIGINAL_PROJECT_URL", "\"https://github.com/rhythmcache/Dioxamine\"")
         buildConfigField("String", "DOCUMENTATION_URL", "\"https://rhythmcache.github.io/Dioxamine/book/\"")
         buildConfigField("String", "DONATE_URL", "\"https://buymeacoffee.com/triple_fault\"")
         // In-app update check reads this fork's releases (TV/VR build), not upstream Dioxamine.

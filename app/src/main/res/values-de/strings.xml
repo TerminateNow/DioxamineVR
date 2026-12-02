@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dioxamine</string>
+    <string name="app_name">ViewportVR</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_adb">ADB</string>
@@ -423,7 +423,7 @@
 
     <!-- Local ADB Detection -->
     <string name="local_adb_detected_title">Lokales ADB erkannt</string>
-    <string name="local_adb_detected_msg">Dioxamine hat erkannt, dass lokales kabelloses ADB auf Port %1$d aktiv ist. Möchtest du eine Verbindung zu diesem Gerät herstellen?</string>
+    <string name="local_adb_detected_msg">ViewportVR hat erkannt, dass lokales kabelloses ADB auf Port %1$d aktiv ist. Möchtest du eine Verbindung zu diesem Gerät herstellen?</string>
 
     <!-- File Manager Additions -->
     <string name="file_manager_push_file">Datei übertragen (Push)</string>
@@ -800,7 +800,7 @@
     <string name="qr_pairing_failed">Kopplung fehlgeschlagen</string>
 
     <!-- About Section Strings -->
-    <string name="settings_about_title">Über Dioxamine</string>
+    <string name="settings_about_title">Über ViewportVR</string>
     <string name="settings_about_desc">App-Informationen, Community-Links und Repository</string>
     <string name="settings_about_version">Version %1$s</string>
     <string name="settings_about_documentation">Dokumentation</string>
@@ -963,9 +963,9 @@
     <string name="settings_keep_alive_title">Im Hintergrund aktiv halten</string>
     <string name="settings_keep_alive_desc">Hintergrunddienst aktiv halten, damit Verbindungen bestehen bleiben, wenn die App minimiert ist</string>
     <string name="notification_channel_keep_alive_name">Keep-Alive-Dienst</string>
-    <string name="notification_channel_keep_alive_desc">Benachrichtigung, die angezeigt wird, während Dioxamine im Hintergrund aktiv gehalten wird</string>
-    <string name="notification_keep_alive_title">Dioxamine Keep Alive</string>
-    <string name="notification_keep_alive_text">Dioxamine ist im Hintergrund aktiv</string>
+    <string name="notification_channel_keep_alive_desc">Benachrichtigung, die angezeigt wird, während ViewportVR im Hintergrund aktiv gehalten wird</string>
+    <string name="notification_keep_alive_title">ViewportVR Keep Alive</string>
+    <string name="notification_keep_alive_text">ViewportVR ist im Hintergrund aktiv</string>
     <string name="notification_keep_alive_no_devices">Keine Geräte verbunden &#8226; Im Hintergrund aktiv</string>
     <plurals name="notification_adb_devices">
         <item quantity="one">%1$d ADB-Gerät verbunden</item>

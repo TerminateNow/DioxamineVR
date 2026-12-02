@@ -1,23 +1,28 @@
 # Changelog
 
-All notable changes to Dioxamine are documented in this file.
+All notable changes to ViewportVR, and to Dioxamine before it, are documented in this file.
 
-## [0.1.0] (Version Code: 10100) — DioxamineVR
+## [0.1.0] (Version Code: 10100) — ViewportVR
 
-First official DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets (`QuestHelper`, v0.1.0).
+First official release of **ViewportVR**, a TV / VR / D-pad build of [Dioxamine](https://github.com/rhythmcache/Dioxamine) by [rhythmcache](https://github.com/rhythmcache), plus **ViewportVR Beacon** (v0.1.0), a companion app for VR headsets such as Meta Quest. Entries below 0.1.0 are the history of the original Dioxamine app.
+
+### Rebrand
+- App renamed from Dioxamine to **ViewportVR**. The headset app (previously "Dioxamine Wireless Helper") is now **ViewportVR Beacon**
+- Settings › About credits Dioxamine by rhythmcache and links to the original project
+- The internal application ID is unchanged, so existing installs update in place
 
 ### TV & D-pad
 - Left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
-- Settings > Appearance > Hide/Show Sections
+- Settings › Appearance › Hide/Show Sections
 
 ### Scrcpy
 - TV redesign: header start button, fullscreen playback, remote-friendly player overlay with device volume and stream stats
 - Presets (Default, Quest 3), auto-start mirroring on connect, audio buffer setting
 - Angle and crop options
 
-### Meta Quest
-- Quest helper app keeps Wireless debugging on at boot and re-enables it when Wi-Fi or the screen comes back
-- One-tap helper install, permission grant and launch from DioxamineVR, with install status and update detection
+### Meta Quest & ViewportVR Beacon
+- Beacon keeps Wireless debugging on at boot and re-enables it when Wi-Fi or the screen comes back
+- One-tap Beacon install, permission grant and launch from ViewportVR, with install status and update detection
 - Proximity sensor and Guardian toggles, re-applied automatically after every connect
 
 ### ADB & Connectivity
@@ -26,7 +31,7 @@ First official DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a
 - Opens Discover Devices on launch when no device is connected
 
 ### Updates
-- In-app update check now follows DioxamineVR releases (`TerminateNow/DioxamineVR`) and never offers the helper APK as an app update
+- In-app update check follows ViewportVR releases (`TerminateNow/DioxamineVR`) and never offers the Beacon APK as an app update
 
 ---
 

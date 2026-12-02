@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-DioxamineVR is a fork of [Dioxamine](https://github.com/rhythmcache/Dioxamine), an Android app (Kotlin + Jetpack Compose) that acts as an ADB / Scrcpy / Fastboot client running phone-to-phone over USB OTG or Wireless ADB, with an HTML/JS plugin engine. The fork's recent work targets TV / VR / D-pad / remote-control use (side rail navigation, focus rings, remote-friendly scrcpy overlay). Application id and Kotlin package remain `io.github.rhythmcache.dioxamine`.
+This repo (DioxamineVR) builds **ViewportVR** (`:app`) and **ViewportVR Beacon** (`:wireless-helper`, the headset app). It is a fork of [Dioxamine](https://github.com/rhythmcache/Dioxamine) by rhythmcache; keep the credit to Dioxamine in the README, NOTICE and Settings › About. Dioxamine is an Android app (Kotlin + Jetpack Compose) that acts as an ADB / Scrcpy / Fastboot client running phone-to-phone over USB OTG or Wireless ADB, with an HTML/JS plugin engine. The fork's recent work targets TV / VR / D-pad / remote-control use (side rail navigation, focus rings, remote-friendly scrcpy overlay). Application id and Kotlin package remain `io.github.rhythmcache.dioxamine`.
 
 ## Build and test
 

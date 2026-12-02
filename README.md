@@ -1,8 +1,26 @@
-# Dioxamine
+# ViewportVR
 
-<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_512.png" width="128" height="128" alt="Dioxamine" align="right" />
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_512.png" width="128" height="128" alt="ViewportVR" align="right" />
 
-Dioxamine lets you run ADB, Scrcpy, and Fastboot directly from your Android phone or tablet. Connect another device via [USB OTG](https://en.wikipedia.org/wiki/USB_On-The-Go) or [Wireless ADB (Wi-Fi)](https://rhythmcache.github.io/Dioxamine/book/user-guide/connecting-devices.html) to mirror screens with full touch control, flash partitions, sideload, unlock bootloaders, manage files and apps, or run custom plugins. No PC or root required.
+ViewportVR is a TV and VR focused build of [Dioxamine](https://github.com/rhythmcache/Dioxamine). Mirror and control a VR headset such as a Meta Quest, or any Android device, from your Android TV, phone or tablet, with a D-pad and remote friendly interface. It keeps everything Dioxamine can do: run ADB, Scrcpy, and Fastboot directly from Android, connect another device via [USB OTG](https://en.wikipedia.org/wiki/USB_On-The-Go) or [Wireless ADB (Wi-Fi)](https://rhythmcache.github.io/Dioxamine/book/user-guide/connecting-devices.html), mirror screens with full touch control, flash partitions, sideload, unlock bootloaders, manage files and apps, or run custom plugins. No PC or root required.
+
+> **Credits:** ViewportVR is based on **[Dioxamine](https://github.com/rhythmcache/Dioxamine) by [rhythmcache](https://github.com/rhythmcache)**. The ADB, Scrcpy, Fastboot, file and package management, and plugin features all come from Dioxamine. ViewportVR adds the TV, VR and headset features on top. If you find it useful, please [support the original developer](#support).
+
+## The two apps
+
+| App | Install on | What it does |
+|---|---|---|
+| **ViewportVR** (`ViewportVR-TV-v<version>.apk`) | Your Android TV, phone or tablet | Connects to the headset over ADB, mirrors and controls it, and manages it |
+| **ViewportVR Beacon** (`ViewportVR-Beacon-v<version>.apk`) | The VR headset | Keeps Wireless debugging switched on at boot and whenever Wi-Fi or the screen comes back, so ViewportVR can always reconnect |
+
+You normally don't need to download Beacon yourself. ViewportVR carries a copy of it: connect to the headset, open **ADB tools → Install ViewportVR Beacon**, and it installs, grants its permission and opens it in one tap. It also tells you when the headset's copy is out of date. Both APKs are attached to each [release](https://github.com/TerminateNow/DioxamineVR/releases).
+
+## What ViewportVR adds
+
+- **TV & D-pad:** left side rail navigation, focus rings, press-to-edit text fields, D-pad friendly controls throughout, and hide/show sections
+- **Scrcpy for the big screen:** fullscreen playback, a remote-friendly player overlay with device volume and stream stats, presets (including Meta Quest 3), auto-start mirroring on connect, audio buffer, angle and crop options
+- **Meta Quest settings:** proximity sensor and Guardian toggles, re-applied automatically after every connect
+- **Reconnecting by itself:** favorite IP with auto-connect on launch, auto-reconnect to known Wireless debugging devices on their new port, and an option to enable Wireless debugging on boot
 
 <table align="center">
   <tr>
@@ -23,7 +41,7 @@ Dioxamine lets you run ADB, Scrcpy, and Fastboot directly from your Android phon
 
 <p align="center"><a href="SCREENSHOTS.md">View full screenshot gallery (all 12 features)</a></p>
 
-It focuses on:
+From Dioxamine, it focuses on:
 
 - **PC-free control** — full ADB, Fastboot, and Scrcpy client running phone-to-phone
 - **Flashing & recovery** — flash images, live-boot recoveries/kernels, and unlock bootloaders over USB OTG
@@ -31,6 +49,8 @@ It focuses on:
 - **Extensibility** — build and install custom tools with the HTML/JS plugin engine
 
 ## Features
+
+These come from Dioxamine; the links go to the Dioxamine documentation.
 
 ### Scrcpy screen mirroring and audio
 
@@ -89,7 +109,7 @@ On Xiaomi/HyperOS/MIUI devices, also enable **USB debugging (Security Settings)*
 
 ## Documentation
 
-Full documentation, guides, and API specs live in the [Dioxamine Book](https://rhythmcache.github.io/Dioxamine/book/).
+ViewportVR uses the original project's documentation. Full guides and API specs live in the [Dioxamine Book](https://rhythmcache.github.io/Dioxamine/book/), and almost everything there applies to ViewportVR as well.
 
 **User guide**
 - [Connecting devices (USB OTG, Wireless ADB, QR pairing)](https://rhythmcache.github.io/Dioxamine/book/user-guide/connecting-devices.html)
@@ -109,12 +129,14 @@ Full documentation, guides, and API specs live in the [Dioxamine Book](https://r
 Clone the repository recursively (to include the embedded `scrcpy` submodule):
 
 ```bash
-git clone --depth 1 --recurse-submodules https://github.com/rhythmcache/Dioxamine.git
-cd Dioxamine
+git clone --depth 1 --recurse-submodules https://github.com/TerminateNow/DioxamineVR.git
+cd DioxamineVR
 export JAVA_HOME=/path/to/java
 export ANDROID_NDK_ROOT=/path/to/android/ndk
 ./gradlew assembleDebug
 ```
+
+This builds ViewportVR (`app/build/outputs/apk/debug`) and ViewportVR Beacon (`wireless-helper/build/outputs/apk/debug`). Beacon is also bundled inside ViewportVR.
 
 Requirements:
 - JDK 17+
@@ -123,11 +145,11 @@ Requirements:
 
 ## Contributing
 
-Contributions are welcome. If you'd like to contribute code, report bugs, or help translate Dioxamine into your language, open an issue or pull request.
+Contributions are welcome. If you'd like to contribute code, report bugs, or help translate ViewportVR into your language, open an issue or pull request. Changes that aren't specific to TV or VR are often a better fit for [Dioxamine](https://github.com/rhythmcache/Dioxamine) itself, so everyone benefits.
 
 ### Translations
 
-We want Dioxamine to be accessible in as many languages as possible.
+We want ViewportVR to be accessible in as many languages as possible. The translations below were contributed to Dioxamine.
 
 - [x] English (`en`) — default
 - [x] Simplified Chinese (`zh-CN`) — [@riyousa](https://github.com/riyousa)
@@ -145,8 +167,8 @@ We want Dioxamine to be accessible in as many languages as possible.
 **1. Fork & clone**
 
 ```bash
-git clone https://github.com/<your-username>/Dioxamine.git
-cd Dioxamine
+git clone https://github.com/<your-username>/DioxamineVR.git
+cd DioxamineVR
 git checkout -b translate-<language>
 ```
 
@@ -196,17 +218,19 @@ git checkout -b translate-<language>
 
 ## Community
 
-- Telegram channel: [t.me/tr1ple_fault](https://t.me/tr1ple_fault)
-- Issues & suggestions: [GitHub Issues](https://github.com/rhythmcache/Dioxamine/issues)
+- ViewportVR issues & suggestions: [GitHub Issues](https://github.com/TerminateNow/DioxamineVR/issues)
+- Dioxamine (the original app): [GitHub Issues](https://github.com/rhythmcache/Dioxamine/issues) · Telegram channel [t.me/tr1ple_fault](https://t.me/tr1ple_fault)
 
 ## Support
 
-I'm [rhythmcache](https://github.com/rhythmcache), the developer of [Dioxamine](https://github.com/rhythmcache/Dioxamine). If you like this project, consider sponsoring it or buying me a coffee — it helps me keep working on it.
+ViewportVR exists thanks to [rhythmcache](https://github.com/rhythmcache), the developer of [Dioxamine](https://github.com/rhythmcache/Dioxamine). If you like ViewportVR, please consider supporting the original developer:
 
-- [Buy me a coffee](https://www.buymeacoffee.com/triple_fault)
-- [Sponsor on GitHub](https://github.com/sponsors/rhythmcache)
+- [Buy rhythmcache a coffee](https://www.buymeacoffee.com/triple_fault)
+- [Sponsor rhythmcache on GitHub](https://github.com/sponsors/rhythmcache)
 
 ## License
+
+ViewportVR is a modified version of Dioxamine and is distributed under the same license. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
     Copyright (C) 2026 rhythmcache
 

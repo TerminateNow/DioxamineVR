@@ -333,7 +333,7 @@
                 versionName: "unknown",
                 versionCode: 0,
                 version: "unknown",
-                appName: "Dioxamine",
+                appName: "ViewportVR",
                 applicationId: "io.github.rhythmcache.dioxamine"
             };
         },

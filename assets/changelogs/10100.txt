@@ -1,13 +1,20 @@
-First official DioxamineVR release: a TV / VR / D-pad build of Dioxamine, plus a helper app for Meta Quest headsets.
+First official release of ViewportVR, a TV / VR / D-pad build of Dioxamine, plus ViewportVR Beacon for VR headsets such as Meta Quest.
 
+ViewportVR is based on Dioxamine by rhythmcache: https://github.com/rhythmcache/Dioxamine
+
+Which file to install:
+- ViewportVR-TV-v0.1.0.apk: on your Android TV, phone or tablet
+- ViewportVR-Beacon-v0.1.0.apk: on the headset (or install it from ViewportVR: ADB tools > Install ViewportVR Beacon)
+
+What's new compared to Dioxamine:
 - TV & D-pad: left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
 - Scrcpy: TV redesign with header start button, fullscreen playback and a remote-friendly player overlay (device volume, stream stats)
 - Scrcpy: presets (Default, Quest 3), auto-start mirroring on connect, audio buffer setting, angle and crop options
-- Quest helper app: keeps Wireless debugging on at boot and re-enables it when Wi-Fi or the screen comes back
-- Quest helper: one-tap install, permission grant and launch from DioxamineVR, with install status and update detection
+- ViewportVR Beacon: keeps Wireless debugging on at boot and re-enables it when Wi-Fi or the screen comes back
+- Beacon: one-tap install, permission grant and launch from ViewportVR, with install status and update detection
 - Meta Quest settings: proximity sensor and Guardian toggles, re-applied automatically after every connect
 - ADB: favorite IP with auto-connect on launch, auto-reconnect to known Wireless debugging devices on their new port, single active connection
 - Option to enable Wireless debugging on boot
 - Settings > Appearance > Hide/Show Sections
 - Opens Discover Devices on launch when no device is connected
-- In-app update check now follows DioxamineVR releases
+- In-app update check follows ViewportVR releases

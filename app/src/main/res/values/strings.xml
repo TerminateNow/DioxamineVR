@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dioxamine</string>
+    <string name="app_name">ViewportVR</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_adb">ADB</string>
@@ -450,7 +450,7 @@
 
     <!-- Local ADB Detection -->
     <string name="local_adb_detected_title">Local ADB Detected</string>
-    <string name="local_adb_detected_msg">Dioxamine detected that local wireless ADB is active on port %1$d. Would you like to connect to this device?</string>
+    <string name="local_adb_detected_msg">ViewportVR detected that local wireless ADB is active on port %1$d. Would you like to connect to this device?</string>
 
     <!-- File Manager Additions -->
     <string name="file_manager_push_file">Push File</string>
@@ -575,32 +575,32 @@
     <string name="meta_quest_tile_title">Meta Quest Settings</string>
     <string name="meta_quest_tile_desc">Quest headset options applied over ADB: proximity (light) sensor and guardian boundary</string>
     <string name="meta_quest_sensor_title">Proximity (light) sensor</string>
-    <string name="meta_quest_sensor_desc">On: the display turns off when the headset is taken off. Off: the display stays on as if the headset is worn. The headset resets this on reboot; Dioxamine applies your choice again every time it connects to this headset.</string>
+    <string name="meta_quest_sensor_desc">On: the display turns off when the headset is taken off. Off: the display stays on as if the headset is worn. The headset resets this on reboot; ViewportVR applies your choice again every time it connects to this headset.</string>
     <string name="meta_quest_guardian_title">Guardian boundary</string>
-    <string name="meta_quest_guardian_desc">Off pauses the guardian (boundary). The headset resets this on reboot; Dioxamine applies your choice again every time it connects to this headset.</string>
+    <string name="meta_quest_guardian_desc">Off pauses the guardian (boundary). The headset resets this on reboot; ViewportVR applies your choice again every time it connects to this headset.</string>
     <string name="meta_quest_guardian_on_toast">Guardian turned on</string>
     <string name="meta_quest_guardian_off_toast">Guardian turned off</string>
     <string name="meta_quest_sensor_on_toast">Proximity sensor turned on</string>
     <string name="meta_quest_sensor_off_toast">Proximity sensor turned off</string>
     <string name="meta_quest_command_failed">Command failed: %1$s</string>
     <string name="meta_quest_not_quest_warning">This does not look like a Meta Quest. These settings only work on Quest headsets.</string>
-    <string name="wireless_helper_tile_title">Install Wireless Debugging Helper</string>
-    <string name="wireless_helper_tile_desc">One tap: installs the helper on the connected device, grants its permission and opens it, so Wireless debugging turns on at every boot (Android 11+)</string>
-    <string name="wireless_helper_tile_title_update">Update Wireless Debugging Helper</string>
-    <string name="wireless_helper_tile_title_installed">Wireless Debugging Helper</string>
+    <string name="wireless_helper_tile_title">Install ViewportVR Beacon</string>
+    <string name="wireless_helper_tile_desc">One tap: installs ViewportVR Beacon on the connected device, grants its permission and opens it, so Wireless debugging turns on at every boot (Android 11+)</string>
+    <string name="wireless_helper_tile_title_update">Update ViewportVR Beacon</string>
+    <string name="wireless_helper_tile_title_installed">ViewportVR Beacon</string>
     <string name="wireless_helper_status_checking">Checking the connected device…</string>
     <string name="wireless_helper_status_unsupported">Needs Android 11 or newer on the connected device</string>
-    <string name="wireless_helper_status_not_bundled">This build does not include the helper app</string>
+    <string name="wireless_helper_status_not_bundled">This build does not include ViewportVR Beacon</string>
     <string name="wireless_helper_status_not_installed">Not installed on this device. Tap to install (v%1$d), grant its permission and open it</string>
     <string name="wireless_helper_status_update">Installed v%1$d, update to v%2$d available. Tap to update</string>
     <string name="wireless_helper_status_up_to_date">Installed and up to date (v%1$d). Tap to re-grant its permission and open it</string>
-    <string name="wireless_helper_step_installing">Installing helper app…</string>
+    <string name="wireless_helper_step_installing">Installing ViewportVR Beacon…</string>
     <string name="wireless_helper_step_granting">Granting WRITE_SECURE_SETTINGS…</string>
-    <string name="wireless_helper_step_launching">Opening the helper on the device…</string>
-    <string name="wireless_helper_done_title">Helper ready</string>
-    <string name="wireless_helper_done_msg">The helper is installed, has its permission and is open on the device. Wireless debugging will turn on automatically after every reboot.</string>
-    <string name="wireless_helper_done_not_launched_msg">The helper is installed and has its permission, but it could not be opened automatically. Open \"Dioxamine Wireless Helper\" once on the device so it runs at boot.</string>
-    <string name="wireless_helper_failed_title">Helper setup failed</string>
+    <string name="wireless_helper_step_launching">Opening Beacon on the device…</string>
+    <string name="wireless_helper_done_title">Beacon ready</string>
+    <string name="wireless_helper_done_msg">Beacon is installed, has its permission and is open on the device. Wireless debugging will turn on automatically after every reboot.</string>
+    <string name="wireless_helper_done_not_launched_msg">Beacon is installed and has its permission, but it could not be opened automatically. Open \"ViewportVR Beacon\" once on the device so it runs at boot.</string>
+    <string name="wireless_helper_failed_title">Beacon setup failed</string>
     <string name="adb_reboot_system_title">Reboot System</string>
     <string name="adb_reboot_system_desc">Normal reboot into the Android OS</string>
     <string name="adb_reboot_bootloader_title">Reboot to Bootloader</string>
@@ -895,7 +895,8 @@
     <string name="settings_about_version">Version %1$s</string>
     <string name="settings_about_documentation">Documentation</string>
     <string name="settings_about_source_code">Source Code</string>
-    <string name="settings_about_donate">Donate</string>
+    <string name="settings_about_donate">Support the Dioxamine developer</string>
+    <string name="settings_about_based_on">Based on Dioxamine by rhythmcache</string>
     <string name="settings_about_check_updates">Check for Updates</string>
     <string name="settings_about_checking_updates">Checking for updates…</string>
     <string name="update_dialog_title">Update Available</string>
@@ -1053,9 +1054,9 @@
     <string name="settings_keep_alive_title">Keep Alive</string>
     <string name="settings_keep_alive_desc">Keep background service active to maintain connections when app is minimized</string>
     <string name="notification_channel_keep_alive_name">Keep Alive Service</string>
-    <string name="notification_channel_keep_alive_desc">Notification displayed while Dioxamine is kept alive in background</string>
-    <string name="notification_keep_alive_title">Dioxamine Keep Alive</string>
-    <string name="notification_keep_alive_text">Dioxamine is active in the background</string>
+    <string name="notification_channel_keep_alive_desc">Notification displayed while ViewportVR is kept alive in background</string>
+    <string name="notification_keep_alive_title">ViewportVR Keep Alive</string>
+    <string name="notification_keep_alive_text">ViewportVR is active in the background</string>
     <string name="notification_keep_alive_no_devices">No devices connected &#8226; Active in background</string>
     <plurals name="notification_adb_devices">
         <item quantity="one">%1$d ADB device connected</item>

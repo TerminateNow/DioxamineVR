@@ -39,10 +39,14 @@ fun isNewerVersion(latestTag: String, currentVersion: String): Boolean {
     return false
 }
 
+/** Name fragments of the headset app's APK (ViewportVR Beacon, formerly the wireless helper). */
+private val HEADSET_APK_MARKERS = listOf("beacon", "helper")
+
 /**
  * Picks this app's APK from a GitHub release's `assets` array. Releases also carry the
- * headset helper APK (e.g. `QuestHelper-v0.5.0.apk`), which must never be offered as the
- * app update, so any APK with "helper" in its name is skipped. Returns null if no app APK.
+ * headset app's APK (e.g. `ViewportVR-Beacon-v0.1.0.apk`), which must never be offered as
+ * the app update, so any APK whose name contains a [HEADSET_APK_MARKERS] entry is skipped.
+ * Returns null if there is no app APK.
  */
 internal fun pickAppApkUrl(assets: JSONArray?): String? {
     if (assets == null) return null
@@ -50,7 +54,7 @@ internal fun pickAppApkUrl(assets: JSONArray?): String? {
         val asset = assets.optJSONObject(i) ?: continue
         val name = asset.optString("name", "")
         if (!name.endsWith(".apk", ignoreCase = true)) continue
-        if (name.contains("helper", ignoreCase = true)) continue
+        if (HEADSET_APK_MARKERS.any { name.contains(it, ignoreCase = true) }) continue
         val url = asset.optString("browser_download_url", "")
         if (url.isNotEmpty()) return url
     }
@@ -69,7 +73,7 @@ object UpdateChecker {
                 connectTimeout = 10_000
                 readTimeout = 10_000
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "Dioxamine-Android-App")
+                setRequestProperty("User-Agent", "ViewportVR-Android-App")
                 instanceFollowRedirects = true
             }
 
