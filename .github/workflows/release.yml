@@ -137,6 +137,19 @@ jobs:
           name: app-release-apk
           path: release-apk
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-assets-release
+          path: helper-assets
+
+      - name: Verify helper assets
+        run: |
+          set -euo pipefail
+          test -s helper-assets/scrcpy-server.jar
+          test -s helper-assets/diox-agent.jar
+          ls helper-assets/dxls/dxls-* > /dev/null
+          ls -lR helper-assets
+
       - name: Create and push tag
         env:
           VERSION: ${{ needs.extract-version.outputs.version_name }}
@@ -182,3 +195,6 @@ jobs:
           body: ${{ steps.changelog.outputs.body }}
           files: |
             release-apk/*.apk
+            helper-assets/scrcpy-server.jar
+            helper-assets/diox-agent.jar
+            helper-assets/dxls/dxls-*

@@ -2,6 +2,21 @@
 
 All notable changes to Dioxamine are documented in this file.
 
+## [0.0.7] (Version Code: 10007)
+
+### Scrcpy & Screen Mirroring
+- Added crop option for display mirroring (`width:height:x:y` in device pixels), validated so invalid values never reach the device
+- Grayed out controls that don't apply in camera and audio-only modes
+- Enabled recording in audio-only mode
+
+### Build & Release
+- Vendored `adb-kt`, `fastboot-kt` and `app-logger` modules into the repository for reproducible builds
+- Fixed vendored Kotlin plugin resolution
+- Fixed a unit test that failed because of the Android `org.json` stub, unblocking release builds
+- Helper tools (`scrcpy-server.jar`, `diox-agent.jar`, `dxls` binaries) are now attached to each GitHub release
+
+---
+
 ## [0.0.6] (Version Code: 10006)
 
 ### Scrcpy & Screen Mirroring

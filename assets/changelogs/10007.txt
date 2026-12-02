@@ -1,0 +1,7 @@
+- Scrcpy: added crop option for display mirroring (width:height:x:y in device pixels), with input validation so invalid values never reach the device
+- Scrcpy: grayed out controls that don't apply in camera and audio-only modes
+- Scrcpy: enabled recording in audio-only mode
+- Build: vendored adb-kt, fastboot-kt and app-logger modules into the repository for reproducible builds
+- Build: fixed vendored Kotlin plugin resolution
+- CI: fixed a unit test that failed because of the Android org.json stub; release builds now pass tests
+- Release: helper tools (scrcpy-server.jar, diox-agent.jar, dxls binaries) are now attached to each GitHub release
