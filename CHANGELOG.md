@@ -31,7 +31,7 @@ First official release of **ViewportVR**, a TV / VR / D-pad build of [Dioxamine]
 - Opens Discover Devices on launch when no device is connected
 
 ### Updates
-- In-app update check follows ViewportVR releases (`TerminateNow/DioxamineVR`) and never offers the Beacon APK as an app update
+- In-app update check follows ViewportVR releases (`TerminateNow/ViewportVR`) and never offers the Beacon APK as an app update
 
 ---
 

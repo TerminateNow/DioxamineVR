@@ -1,11 +1,14 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-// Small standalone app for the VR headset: turns Wireless debugging on at boot.
-// Shares its logic with Dioxamine through :wireless-debug.
+// ViewportVR Beacon: small standalone app for the VR headset that keeps Wireless
+// debugging on. Shares its logic with ViewportVR through :wireless-debug.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// Output APKs are named ViewportVR-Beacon-<buildType>.apk
+extensions.configure<BasePluginExtension> { archivesName.set("ViewportVR-Beacon") }
 
 android {
     namespace = "io.github.rhythmcache.dioxamine.wirelesshelper"

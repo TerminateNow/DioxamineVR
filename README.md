@@ -13,7 +13,7 @@ ViewportVR is a TV and VR focused build of [Dioxamine](https://github.com/rhythm
 | **ViewportVR** (`ViewportVR-TV-v<version>.apk`) | Your Android TV, phone or tablet | Connects to the headset over ADB, mirrors and controls it, and manages it |
 | **ViewportVR Beacon** (`ViewportVR-Beacon-v<version>.apk`) | The VR headset | Keeps Wireless debugging switched on at boot and whenever Wi-Fi or the screen comes back, so ViewportVR can always reconnect |
 
-You normally don't need to download Beacon yourself. ViewportVR carries a copy of it: connect to the headset, open **ADB tools → Install ViewportVR Beacon**, and it installs, grants its permission and opens it in one tap. It also tells you when the headset's copy is out of date. Both APKs are attached to each [release](https://github.com/TerminateNow/DioxamineVR/releases).
+You normally don't need to download Beacon yourself. ViewportVR carries a copy of it: connect to the headset, open **ADB tools → Install ViewportVR Beacon**, and it installs, grants its permission and opens it in one tap. It also tells you when the headset's copy is out of date. Both APKs are attached to each [release](https://github.com/TerminateNow/ViewportVR/releases).
 
 ## What ViewportVR adds
 
@@ -129,8 +129,8 @@ ViewportVR uses the original project's documentation. Full guides and API specs 
 Clone the repository recursively (to include the embedded `scrcpy` submodule):
 
 ```bash
-git clone --depth 1 --recurse-submodules https://github.com/TerminateNow/DioxamineVR.git
-cd DioxamineVR
+git clone --depth 1 --recurse-submodules https://github.com/TerminateNow/ViewportVR.git
+cd ViewportVR
 export JAVA_HOME=/path/to/java
 export ANDROID_NDK_ROOT=/path/to/android/ndk
 ./gradlew assembleDebug
@@ -167,8 +167,8 @@ We want ViewportVR to be accessible in as many languages as possible. The transl
 **1. Fork & clone**
 
 ```bash
-git clone https://github.com/<your-username>/DioxamineVR.git
-cd DioxamineVR
+git clone https://github.com/<your-username>/ViewportVR.git
+cd ViewportVR
 git checkout -b translate-<language>
 ```
 
@@ -218,7 +218,7 @@ git checkout -b translate-<language>
 
 ## Community
 
-- ViewportVR issues & suggestions: [GitHub Issues](https://github.com/TerminateNow/DioxamineVR/issues)
+- ViewportVR issues & suggestions: [GitHub Issues](https://github.com/TerminateNow/ViewportVR/issues)
 - Dioxamine (the original app): [GitHub Issues](https://github.com/rhythmcache/Dioxamine/issues) · Telegram channel [t.me/tr1ple_fault](https://t.me/tr1ple_fault)
 
 ## Support
