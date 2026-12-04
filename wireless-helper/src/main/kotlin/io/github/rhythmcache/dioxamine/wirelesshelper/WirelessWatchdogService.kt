@@ -216,7 +216,7 @@ class WirelessWatchdogService : Service() {
     }
 
     private fun buildNotification() = NotificationCompat.Builder(this, CHANNEL_ID)
-        .setSmallIcon(R.mipmap.ic_launcher)
+        .setSmallIcon(R.drawable.ic_stat_beacon)
         .setContentTitle(getString(R.string.watchdog_notification_title))
         .setContentText(
             getString(

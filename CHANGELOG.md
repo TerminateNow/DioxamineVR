@@ -10,8 +10,10 @@ First official release of **ViewportVR**, a TV / VR / D-pad build of [Dioxamine]
 - App renamed from Dioxamine to **ViewportVR**. The headset app (previously "Dioxamine Wireless Helper") is now **ViewportVR Beacon**
 - Settings › About credits Dioxamine by rhythmcache and links to the original project
 - The internal application ID is unchanged, so existing installs update in place
+- New icons for both apps (headset in viewfinder brackets for ViewportVR, headset with signal waves for Beacon), with themed (monochrome) icons, matching notification icons and a new splash logo
 
 ### TV & D-pad
+- Android TV launcher support: both apps show on the TV home screen with their own banners
 - Left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
 - Settings › Appearance › Hide/Show Sections
 

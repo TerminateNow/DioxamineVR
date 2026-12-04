@@ -7,6 +7,7 @@ Which file to install:
 - ViewportVR-Beacon-v0.1.0.apk: on the headset (or install it from ViewportVR: ADB tools > Install ViewportVR Beacon)
 
 What's new compared to Dioxamine:
+- New icons and Android TV home-screen banners for both apps; both now appear in the Android TV launcher
 - TV & D-pad: left side rail navigation, focus rings, press-to-edit text fields and D-pad friendly controls throughout
 - Scrcpy: TV redesign with header start button, fullscreen playback and a remote-friendly player overlay (device volume, stream stats)
 - Scrcpy: presets (Default, Quest 3), auto-start mirroring on connect, audio buffer setting, angle and crop options

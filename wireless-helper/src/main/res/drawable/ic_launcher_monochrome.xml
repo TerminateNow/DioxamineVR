@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: ViewportVR Beacon glyph (single colour). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="0"
+        android:translateY="0">
+        <path
+            android:pathData="M45.644,48.041 A13,13 0 0 1 62.356,48.041"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M40.501,41.913 A21,21 0 0 1 67.499,41.913"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M35.359,35.785 A29,29 0 0 1 72.641,35.785"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillType="evenOdd"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M43.56,57 H64.44 A7.56,7.56 0 0 1 72,64.56 V67.44 A7.56,7.56 0 0 1 64.44,75 H59.76 Q54,65.208 48.24,75 H43.56 A7.56,7.56 0 0 1 36,67.44 V64.56 A7.56,7.56 0 0 1 43.56,57 Z M40.86,65.28 a4.68,4.68 0 1 0 9.36,0 a4.68,4.68 0 1 0 -9.36,0 ZM57.78,65.28 a4.68,4.68 0 1 0 9.36,0 a4.68,4.68 0 1 0 -9.36,0 Z" />
+    </group>
+</vector>
