@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dioxamine</string>
+    <string name="app_name">ViewportVR</string>
 
     <!-- 导航标签 -->
     <string name="tab_adb">ADB</string>
@@ -429,7 +429,7 @@
 
     <!-- 本地 ADB 检测 -->
     <string name="local_adb_detected_title">检测到本地 ADB</string>
-    <string name="local_adb_detected_msg">Dioxamine 检测到本地无线 ADB 在端口 %1$d 上处于活动状态。是否连接到此设备？</string>
+    <string name="local_adb_detected_msg">ViewportVR 检测到本地无线 ADB 在端口 %1$d 上处于活动状态。是否连接到此设备？</string>
 
     <!-- 文件管理器补充 -->
     <string name="file_manager_push_file">上传文件</string>
@@ -969,9 +969,9 @@
     <string name="settings_keep_alive_title">后台常驻</string>
     <string name="settings_keep_alive_desc">应用最小化时保持后台服务运行，以维持设备连接</string>
     <string name="notification_channel_keep_alive_name">后台常驻服务</string>
-    <string name="notification_channel_keep_alive_desc">Dioxamine 在后台保持运行时显示的通知</string>
-    <string name="notification_keep_alive_title">Dioxamine 后台常驻</string>
-    <string name="notification_keep_alive_text">Dioxamine 正在后台运行</string>
+    <string name="notification_channel_keep_alive_desc">ViewportVR 在后台保持运行时显示的通知</string>
+    <string name="notification_keep_alive_title">ViewportVR 后台常驻</string>
+    <string name="notification_keep_alive_text">ViewportVR 正在后台运行</string>
     <string name="notification_keep_alive_no_devices">未连接设备 &#8226; 正在后台运行</string>
     <plurals name="notification_adb_devices">
 

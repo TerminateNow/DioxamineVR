@@ -3,6 +3,7 @@ package io.github.rhythmcache.dioxamine.core
 import io.github.rhythmcache.dioxamine.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -38,6 +39,28 @@ fun isNewerVersion(latestTag: String, currentVersion: String): Boolean {
     return false
 }
 
+/** Name fragments of the headset app's APK (ViewportVR Beacon, formerly the wireless helper). */
+private val HEADSET_APK_MARKERS = listOf("beacon", "helper")
+
+/**
+ * Picks this app's APK from a GitHub release's `assets` array. Releases also carry the
+ * headset app's APK (e.g. `ViewportVR-Beacon-v0.1.0.apk`), which must never be offered as
+ * the app update, so any APK whose name contains a [HEADSET_APK_MARKERS] entry is skipped.
+ * Returns null if there is no app APK.
+ */
+internal fun pickAppApkUrl(assets: JSONArray?): String? {
+    if (assets == null) return null
+    for (i in 0 until assets.length()) {
+        val asset = assets.optJSONObject(i) ?: continue
+        val name = asset.optString("name", "")
+        if (!name.endsWith(".apk", ignoreCase = true)) continue
+        if (HEADSET_APK_MARKERS.any { name.contains(it, ignoreCase = true) }) continue
+        val url = asset.optString("browser_download_url", "")
+        if (url.isNotEmpty()) return url
+    }
+    return null
+}
+
 object UpdateChecker {
     suspend fun fetchLatestRelease(
         apiUrl: String = BuildConfig.GITHUB_RELEASES_API_URL,
@@ -50,7 +73,7 @@ object UpdateChecker {
                 connectTimeout = 10_000
                 readTimeout = 10_000
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "Dioxamine-Android-App")
+                setRequestProperty("User-Agent", "ViewportVR-Android-App")
                 instanceFollowRedirects = true
             }
 
@@ -66,21 +89,7 @@ object UpdateChecker {
             val htmlUrl = json.optString("html_url", "")
             val releaseNotes = json.optString("body", "")
 
-            var downloadUrl = ""
-            val assets = json.optJSONArray("assets")
-            if (assets != null) {
-                for (i in 0 until assets.length()) {
-                    val asset = assets.optJSONObject(i) ?: continue
-                    val name = asset.optString("name", "")
-                    if (name.endsWith(".apk", ignoreCase = true)) {
-                        downloadUrl = asset.optString("browser_download_url", "")
-                        break
-                    }
-                }
-            }
-            if (downloadUrl.isEmpty()) {
-                downloadUrl = htmlUrl
-            }
+            val downloadUrl = pickAppApkUrl(json.optJSONArray("assets")) ?: htmlUrl
 
             val cleanVersion = tagName.trim().removePrefix("v").removePrefix("V")
             val isNewer = isNewerVersion(tagName, currentVersion)

@@ -87,26 +87,36 @@ jobs:
           set -euo pipefail
           ./gradlew assembleRelease --no-daemon
 
-      - name: Rename APK
+      - name: Collect release APKs
         id: locate
         run: |
           set -euo pipefail
 
           VERSION="${{ needs.extract-version.outputs.version_name }}"
+          HELPER_VERSION=$(grep -oE 'versionName\s*=\s*"[^"]+"' wireless-helper/build.gradle.kts | sed -E 's/.*"([^"]+)"/\1/')
 
-          SRC=$(find "app/build/outputs/apk/release" -name "*.apk" | head -n1)
+          OUT="$RUNNER_TEMP/release-apks"
+          mkdir -p "$OUT"
 
-          DEST="app/build/outputs/apk/release/Dioxamine-v${VERSION}-release.apk"
+          # ViewportVR (TV / VR app). The in-app updater downloads the first APK without
+          # "beacon" or "helper" in its name, so keep those words out of this name.
+          APP_SRC=$(find "app/build/outputs/apk/release" -name "*.apk" | head -n1)
+          test -s "$APP_SRC"
+          cp "$APP_SRC" "$OUT/ViewportVR-TV-v${VERSION}.apk"
 
-          cp "$SRC" "$DEST"
+          # ViewportVR Beacon, the headset app (:wireless-helper). Also bundled inside ViewportVR.
+          HELPER_SRC=$(find "wireless-helper/build/outputs/apk/release" -name "*.apk" | head -n1)
+          test -s "$HELPER_SRC"
+          cp "$HELPER_SRC" "$OUT/ViewportVR-Beacon-v${HELPER_VERSION}.apk"
 
-          echo "apk_path=$DEST" >> "$GITHUB_OUTPUT"
+          ls -l "$OUT"
+          echo "apk_dir=$OUT" >> "$GITHUB_OUTPUT"
 
-      - name: Upload release APK
+      - name: Upload release APKs
         uses: actions/upload-artifact@v4
         with:
           name: app-release-apk
-          path: ${{ steps.locate.outputs.apk_path }}
+          path: ${{ steps.locate.outputs.apk_dir }}/*.apk
 
       - name: Upload generated assets
         uses: actions/upload-artifact@v4
@@ -136,6 +146,13 @@ jobs:
         with:
           name: app-release-apk
           path: release-apk
+
+      - name: Verify release APKs
+        run: |
+          set -euo pipefail
+          ls -l release-apk
+          ls release-apk/ViewportVR-TV-v*.apk > /dev/null
+          ls release-apk/ViewportVR-Beacon-v*.apk > /dev/null
 
       - name: Create and push tag
         env:
@@ -178,7 +195,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
-          name: Dioxamine v${{ needs.extract-version.outputs.version_name }}
+          name: ViewportVR v${{ needs.extract-version.outputs.version_name }}
           body: ${{ steps.changelog.outputs.body }}
           files: |
             release-apk/*.apk

@@ -19,12 +19,12 @@ object WirelessDebugging {
 
     const val PREF_ENABLE_ON_BOOT = "wireless_debug_on_boot"
 
-    /** The standalone headset helper app (`:wireless-helper`), installed by Dioxamine over ADB. */
+    /** ViewportVR Beacon, the standalone headset app (`:wireless-helper`), installed by ViewportVR over ADB. */
     const val HELPER_PACKAGE = "io.github.rhythmcache.dioxamine.wirelesshelper"
     const val HELPER_ACTIVITY = "$HELPER_PACKAGE.HelperActivity"
 
-    /** Asset name of the helper APK bundled inside Dioxamine at build time. */
-    const val HELPER_ASSET = "wireless-helper.apk"
+    /** Asset name of the Beacon APK bundled inside ViewportVR at build time (see bundleWirelessHelper in app/build.gradle.kts). */
+    const val HELPER_ASSET = "viewportvr-beacon.apk"
 
     private const val SETTING_ADB_ENABLED = "adb_enabled"
     private const val SETTING_ADB_WIFI_ENABLED = "adb_wifi_enabled"

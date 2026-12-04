@@ -69,7 +69,7 @@ jobs:
           TASK="assemble${VARIANT^}"
           ./gradlew "$TASK" --no-daemon
 
-      - name: Rename APK with commit SHA
+      - name: Rename APKs with commit SHA
         id: locate
         env:
           SHORT_SHA: ${{ steps.sha.outputs.short_sha }}
@@ -77,21 +77,27 @@ jobs:
         run: |
           set -euo pipefail
 
-          SRC=$(find "app/build/outputs/apk/${VARIANT}" -name "*.apk" | head -n1)
-          DEST="app/build/outputs/apk/${VARIANT}/Dioxamine-${SHORT_SHA}-${VARIANT}.apk"
+          OUT="$RUNNER_TEMP/apks"
+          mkdir -p "$OUT"
 
-          cp "$SRC" "$DEST"
+          APP_SRC=$(find "app/build/outputs/apk/${VARIANT}" -name "*.apk" | head -n1)
+          cp "$APP_SRC" "$OUT/ViewportVR-TV-${SHORT_SHA}-${VARIANT}.apk"
 
-          echo "apk_path=$DEST" >> "$GITHUB_OUTPUT"
+          BEACON_SRC=$(find "wireless-helper/build/outputs/apk/${VARIANT}" -name "*.apk" | head -n1)
+          cp "$BEACON_SRC" "$OUT/ViewportVR-Beacon-${SHORT_SHA}-${VARIANT}.apk"
 
-      - name: Upload ${{ matrix.variant }} APK
+          ls -l "$OUT"
+          echo "app_apk=$OUT/ViewportVR-TV-${SHORT_SHA}-${VARIANT}.apk" >> "$GITHUB_OUTPUT"
+          echo "beacon_apk=$OUT/ViewportVR-Beacon-${SHORT_SHA}-${VARIANT}.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Upload ViewportVR ${{ matrix.variant }} APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-${{ matrix.variant }}-apk-${{ steps.sha.outputs.short_sha }}
-          path: ${{ steps.locate.outputs.apk_path }}
+          name: viewportvr-tv-${{ matrix.variant }}-apk-${{ steps.sha.outputs.short_sha }}
+          path: ${{ steps.locate.outputs.app_apk }}
 
-      - name: Upload wireless helper ${{ matrix.variant }} APK
+      - name: Upload ViewportVR Beacon ${{ matrix.variant }} APK
         uses: actions/upload-artifact@v4
         with:
-          name: wireless-helper-${{ matrix.variant }}-apk-${{ steps.sha.outputs.short_sha }}
-          path: wireless-helper/build/outputs/apk/${{ matrix.variant }}/*.apk
+          name: viewportvr-beacon-${{ matrix.variant }}-apk-${{ steps.sha.outputs.short_sha }}
+          path: ${{ steps.locate.outputs.beacon_apk }}

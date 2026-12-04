@@ -445,14 +445,14 @@ class ScrcpyControl(
                 UhidControlManager.ID_MOUSE,
                 0x18d1,
                 0x0001,
-                "Dioxamine Mouse",
+                "ViewportVR Mouse",
                 UhidControlManager.MOUSE_REPORT_DESC
             )
             val kbPkt = buildCreateDevicePacket(
                 UhidControlManager.ID_KEYBOARD,
                 0x18d1,
                 0x0002,
-                "Dioxamine Keyboard",
+                "ViewportVR Keyboard",
                 UhidControlManager.KEYBOARD_REPORT_DESC
             )
             sendGuaranteed(mousePkt)

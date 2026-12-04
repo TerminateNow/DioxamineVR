@@ -17,6 +17,9 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
+// Output APKs are named ViewportVR-<buildType>.apk
+extensions.configure<BasePluginExtension> { archivesName.set("ViewportVR") }
+
 android {
     namespace = "io.github.rhythmcache.dioxamine"
     compileSdk = 37
@@ -37,8 +40,8 @@ android {
         applicationId = "io.github.rhythmcache.dioxamine"
         minSdk = 24
         targetSdk = 36
-        versionCode = 10006
-        versionName = "0.0.6"
+        versionCode = 10100
+        versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables {
@@ -47,15 +50,18 @@ android {
 
         val currentYear = Calendar.getInstance().get(Calendar.YEAR).toString()
 
-        buildConfigField("String", "APP_NAME", "\"Dioxamine\"")
+        buildConfigField("String", "APP_NAME", "\"ViewportVR\"")
         buildConfigField("String", "AUTHOR", "\"rhythmcache\"")
         buildConfigField("String", "COPYRIGHT_YEAR", "\"$currentYear\"")
         buildConfigField("String", "GITHUB_URL", "\"https://github.com/rhythmcache/\"")
         buildConfigField("String", "TELEGRAM_URL", "\"https://t.me/tr1ple_fault\"")
-        buildConfigField("String", "SOURCE_CODE_URL", "\"https://github.com/rhythmcache/Dioxamine\"")
+        buildConfigField("String", "SOURCE_CODE_URL", "\"https://github.com/TerminateNow/ViewportVR\"")
+        // ViewportVR is based on Dioxamine by rhythmcache; credited in Settings > About.
+        buildConfigField("String", "ORIGINAL_PROJECT_URL", "\"https://github.com/rhythmcache/Dioxamine\"")
         buildConfigField("String", "DOCUMENTATION_URL", "\"https://rhythmcache.github.io/Dioxamine/book/\"")
         buildConfigField("String", "DONATE_URL", "\"https://buymeacoffee.com/triple_fault\"")
-        buildConfigField("String", "GITHUB_RELEASES_API_URL", "\"https://api.github.com/repos/rhythmcache/Dioxamine/releases/latest\"")
+        // In-app update check reads ViewportVR releases, not upstream Dioxamine.
+        buildConfigField("String", "GITHUB_RELEASES_API_URL", "\"https://api.github.com/repos/TerminateNow/ViewportVR/releases/latest\"")
         buildConfigField("String", "TERMINAL_PLUGIN_URL", "\"https://github.com/rhythmcache/Terminal\"")
         buildConfigField("String", "PLUGIN_DOCS_URL", "\"https://rhythmcache.github.io/Dioxamine/book/plugins/overview.html\"")
         buildConfigField("String", "PLUGIN_SUBMISSION_URL", "\"https://github.com/Dioxamine-plugins-repo/plugin-submission\"")
@@ -740,14 +746,20 @@ tasks.named("preBuild") {
 }
 
 // -----------------------------------------------------------------------------
-// Bundle the headset helper app (:wireless-helper) as assets/wireless-helper.apk
-// so Dioxamine can install it onto a connected device in one tap. The helper is
+// Bundle ViewportVR Beacon (:wireless-helper) as assets/viewportvr-beacon.apk
+// so ViewportVR can install it onto a connected headset in one tap. Beacon is
 // built with the same build type as this variant (debug -> debug, release -> release).
+// The asset name must match WirelessDebugging.HELPER_ASSET.
 // -----------------------------------------------------------------------------
+
+val beaconAssetName = "viewportvr-beacon.apk"
 
 abstract class BundleWirelessHelperApk : DefaultTask() {
     @get:InputDirectory
     abstract val apkDir: DirectoryProperty
+
+    @get:Input
+    abstract val assetName: Property<String>
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
@@ -763,8 +775,9 @@ abstract class BundleWirelessHelperApk : DefaultTask() {
         val out = outputDir.get().asFile
         out.deleteRecursively()
         out.mkdirs()
-        apk.copyTo(out.resolve("wireless-helper.apk"), overwrite = true)
-        logger.lifecycle("wireless-helper.apk <- ${apk.name}")
+        val name = assetName.get()
+        apk.copyTo(out.resolve(name), overwrite = true)
+        logger.lifecycle("$name <- ${apk.name}")
     }
 }
 
@@ -777,6 +790,7 @@ androidComponents.onVariants { variant ->
         tasks.register<BundleWirelessHelperApk>("bundleWirelessHelper$variantCap") {
             dependsOn(":wireless-helper:assemble$buildTypeCap")
             apkDir.set(rootProject.layout.projectDirectory.dir("wireless-helper/build/outputs/apk/$buildType"))
+            assetName.set(beaconAssetName)
             outputDir.set(layout.buildDirectory.dir("generated/wirelessHelper/${variant.name}"))
         }
 

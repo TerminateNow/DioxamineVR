@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dioxamine</string>
+    <string name="app_name">ViewportVR</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_adb">ADB</string>
@@ -423,7 +423,7 @@
 
     <!-- Local ADB Detection -->
     <string name="local_adb_detected_title">स्थानीय ADB का पता चला</string>
-    <string name="local_adb_detected_msg">Dioxamine ने पाया कि पोर्ट %1$d पर स्थानीय वायरलेस ADB सक्रिय है। क्या आप इस डिवाइस से कनेक्ट करना चाहते हैं?</string>
+    <string name="local_adb_detected_msg">ViewportVR ने पाया कि पोर्ट %1$d पर स्थानीय वायरलेस ADB सक्रिय है। क्या आप इस डिवाइस से कनेक्ट करना चाहते हैं?</string>
 
     <!-- File Manager Additions -->
     <string name="file_manager_push_file">फाइल पुश (अपलोड) करें</string>
@@ -962,9 +962,9 @@
     <string name="settings_keep_alive_title">सक्रिय रखें (Keep Alive)</string>
     <string name="settings_keep_alive_desc">ऐप मिनिमाइज़ होने पर कनेक्शन बनाए रखने के लिए बैकग्राउंड सेवा सक्रिय रखें</string>
     <string name="notification_channel_keep_alive_name">Keep Alive सेवा</string>
-    <string name="notification_channel_keep_alive_desc">Dioxamine बैकग्राउंड में सक्रिय होने पर प्रदर्शित सूचना</string>
-    <string name="notification_keep_alive_title">Dioxamine Keep Alive</string>
-    <string name="notification_keep_alive_text">Dioxamine बैकग्राउंड में सक्रिय है</string>
+    <string name="notification_channel_keep_alive_desc">ViewportVR बैकग्राउंड में सक्रिय होने पर प्रदर्शित सूचना</string>
+    <string name="notification_keep_alive_title">ViewportVR Keep Alive</string>
+    <string name="notification_keep_alive_text">ViewportVR बैकग्राउंड में सक्रिय है</string>
     <string name="notification_keep_alive_no_devices">कोई डिवाइस कनेक्ट नहीं है &#8226; बैकग्राउंड में सक्रिय</string>
     <plurals name="notification_adb_devices">
         <item quantity="one">%1$d ADB डिवाइस कनेक्टेड</item>

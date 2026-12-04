@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Dioxamine</string>
+    <string name="app_name">ViewportVR</string>
 
     <!-- Navigation Tabs -->
     <string name="tab_adb">ADB</string>
@@ -423,7 +423,7 @@
 
     <!-- Local ADB Detection -->
     <string name="local_adb_detected_title">ADB محلی شناسایی شد</string>
-    <string name="local_adb_detected_msg">برنامه Dioxamine متوجه شد که ADB بی‌سیم محلی روی پورت %1$d فعال است. آیا مایلید به این دستگاه متصل شوید؟</string>
+    <string name="local_adb_detected_msg">برنامه ViewportVR متوجه شد که ADB بی‌سیم محلی روی پورت %1$d فعال است. آیا مایلید به این دستگاه متصل شوید؟</string>
 
     <!-- File Manager Additions -->
     <string name="file_manager_push_file">ارسال فایل (Push)</string>
@@ -963,9 +963,9 @@
     <string name="settings_keep_alive_title">فعال ماندن در پس‌زمینه (Keep Alive)</string>
     <string name="settings_keep_alive_desc">فعال نگه‌داشتن سرویس پس‌زمینه برای حفظ اتصالات در صورت کوچک شدن برنامه</string>
     <string name="notification_channel_keep_alive_name">سرویس فعال نگه‌داشتن برنامه</string>
-    <string name="notification_channel_keep_alive_desc">اعلان نمایش‌داده‌شده هنگامی که Dioxamine در پس‌زمینه زنده است</string>
-    <string name="notification_keep_alive_title">سرویس فعال Dioxamine</string>
-    <string name="notification_keep_alive_text">Dioxamine در پس‌زمینه فعال است</string>
+    <string name="notification_channel_keep_alive_desc">اعلان نمایش‌داده‌شده هنگامی که ViewportVR در پس‌زمینه زنده است</string>
+    <string name="notification_keep_alive_title">سرویس فعال ViewportVR</string>
+    <string name="notification_keep_alive_text">ViewportVR در پس‌زمینه فعال است</string>
     <string name="notification_keep_alive_no_devices">هیچ دستگاهی متصل نیست • فعال در پس‌زمینه</string>
     <plurals name="notification_adb_devices">
         <item quantity="one">%1$d دستگاه ADB متصل است</item>
